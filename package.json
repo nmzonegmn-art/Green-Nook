@@ -1,0 +1,10 @@
+{
+  "name": "webwork",
+  "private": true,
+  "scripts": {
+    "dev": "npm --prefix src/api run dev",
+    "build": "npm --prefix src/api run build",
+    "lint": "npm --prefix src/api run lint",
+    "preview": "npm --prefix src/api run preview"
+  }
+}

@@ -1,0 +1,75 @@
+:root {
+  --gn-glow-x: -999px;
+  --gn-glow-y: -999px;
+  --gn-glow-active: 0;
+}
+
+:where(
+  .gn-glow-frame,
+  [data-glow-card],
+  div[class*="rounded-"][class~="border"],
+  article[class*="rounded-"][class~="border"],
+  figure[class*="rounded-"][class~="border"],
+  form[class*="rounded-"][class~="border"],
+  section[class*="rounded-"][class~="border"],
+  ul[class*="rounded-"][class~="border"],
+  dl[class*="rounded-"][class~="border"],
+  a[class*="rounded-"][class~="border"]
+):not(button):not(input):not(textarea):not(select):not(img):not(code):not([class*="absolute"]):not([class*="fixed"]):not([class*="sticky"]) {
+  --gn-glow-base: 112;
+  position: relative;
+}
+
+:where(
+  .gn-glow-frame,
+  [data-glow-card],
+  div[class*="rounded-"][class~="border"],
+  article[class*="rounded-"][class~="border"],
+  figure[class*="rounded-"][class~="border"],
+  form[class*="rounded-"][class~="border"],
+  section[class*="rounded-"][class~="border"],
+  ul[class*="rounded-"][class~="border"],
+  dl[class*="rounded-"][class~="border"],
+  a[class*="rounded-"][class~="border"]
+):not(button):not(input):not(textarea):not(select):not(img):not(code):not([class*="absolute"]):not([class*="fixed"]):not([class*="sticky"])::before {
+  position: absolute;
+  z-index: 1;
+  inset: -1px;
+  padding: 1.5px;
+  border-radius: inherit;
+  background:
+    radial-gradient(
+      200px 200px at var(--gn-glow-x, -999px) var(--gn-glow-y, -999px),
+      hsl(var(--gn-glow-base, 112) 36% 57% / 0.9),
+      transparent 72%
+    );
+  background-attachment: fixed;
+  background-position: 0 0;
+  background-size: 100vw 100vh;
+  background-repeat: no-repeat;
+  content: "";
+  opacity: var(--gn-glow-active, 0);
+  pointer-events: none;
+  transition: opacity 140ms ease;
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :where(
+    .gn-glow-frame,
+    [data-glow-card],
+    div[class*="rounded-"][class~="border"],
+    article[class*="rounded-"][class~="border"],
+    figure[class*="rounded-"][class~="border"],
+    form[class*="rounded-"][class~="border"],
+    section[class*="rounded-"][class~="border"],
+    ul[class*="rounded-"][class~="border"],
+    dl[class*="rounded-"][class~="border"],
+    a[class*="rounded-"][class~="border"]
+  ):not(button):not(input):not(textarea):not(select):not(img):not(code):not([class*="absolute"]):not([class*="fixed"]):not([class*="sticky"])::before {
+    transition: none;
+  }
+}

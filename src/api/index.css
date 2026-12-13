@@ -1,0 +1,236 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+Thai:wght@300;400;500;600;700&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Green Nook — เขียวกับงาช้าง สบายตา */
+    --background: 54 38% 95%;
+    --foreground: 141 20% 20%;
+    --card: 50 44% 98%;
+    --card-foreground: 141 20% 20%;
+    --popover: 50 44% 98%;
+    --popover-foreground: 141 20% 20%;
+    --primary: 125 15% 45%;
+    --primary-foreground: 54 40% 97%;
+    --secondary: 98 29% 87%;
+    --secondary-foreground: 141 25% 20%;
+    --muted: 96 22% 91%;
+    --muted-foreground: 130 10% 40%;
+    --accent: 19 62% 60%;
+    --accent-foreground: 20 40% 12%;
+    --destructive: 8 62% 48%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 110 15% 85%;
+    --input: 110 15% 82%;
+    --ring: 125 15% 45%;
+    --chart-1: 125 15% 45%;
+    --chart-2: 19 62% 60%;
+    --chart-3: 98 29% 60%;
+    --chart-4: 141 20% 30%;
+    --chart-5: 44 50% 70%;
+    --radius: 0.75rem;
+    --font-heading: "DM Sans", "Noto Sans Thai", "Segoe UI", sans-serif;
+    --font-body: "DM Sans", "Noto Sans Thai", "Segoe UI", sans-serif;
+    --font-display: "DM Sans", "Noto Sans Thai", "Segoe UI", sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    --sidebar-background: 50 44% 98%;
+    --sidebar-foreground: 141 20% 20%;
+    --sidebar-primary: 125 15% 45%;
+    --sidebar-primary-foreground: 54 40% 97%;
+    --sidebar-accent: 98 29% 87%;
+    --sidebar-accent-foreground: 141 25% 20%;
+    --sidebar-border: 110 15% 85%;
+    --sidebar-ring: 125 15% 45%;
+  }
+
+  html:lang(th) {
+    --font-heading: "Noto Sans Thai", "Leelawadee UI", Tahoma, sans-serif;
+    --font-body: "Noto Sans Thai", "Leelawadee UI", Tahoma, sans-serif;
+    --font-display: "Noto Sans Thai", "Leelawadee UI", Tahoma, sans-serif;
+  }
+
+  .dark {
+    --background: 141 22% 12%;
+    --foreground: 54 30% 94%;
+    --card: 141 20% 15%;
+    --card-foreground: 54 30% 94%;
+    --popover: 141 20% 15%;
+    --popover-foreground: 54 30% 94%;
+    --primary: 98 29% 70%;
+    --primary-foreground: 141 25% 12%;
+    --secondary: 141 15% 22%;
+    --secondary-foreground: 54 30% 94%;
+    --muted: 141 15% 22%;
+    --muted-foreground: 100 10% 70%;
+    --accent: 19 62% 60%;
+    --accent-foreground: 20 40% 12%;
+    --destructive: 8 62% 48%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 141 12% 26%;
+    --input: 141 12% 26%;
+    --ring: 98 29% 70%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+    font-size: 16px;
+    line-height: 1.65;
+  }
+
+  html:lang(th) body {
+    line-height: 1.8;
+  }
+
+  h1, h2, h3, h4, h5 {
+    @apply font-heading;
+  }
+
+  h1, h2, h3, h4 {
+    letter-spacing: -0.025em;
+    line-height: 1.2;
+    text-wrap: balance;
+  }
+
+  html:lang(th) h1,
+  html:lang(th) h2,
+  html:lang(th) h3,
+  html:lang(th) h4 {
+    letter-spacing: 0;
+    line-height: 1.5;
+  }
+
+  html:lang(en) h1 {
+    line-height: 1.1;
+  }
+
+  html:lang(th) p,
+  html:lang(th) li {
+    line-height: 1.8;
+  }
+
+  ::selection {
+    background: hsl(var(--secondary));
+    color: hsl(var(--foreground));
+  }
+}
+
+@layer components {
+  @keyframes moving-banner {
+    from { background-position: 0% 0; }
+    to { background-position: 100% 0; }
+  }
+
+  .rainbow-banner-gradient-1,
+  .rainbow-banner-gradient-2 {
+    mask-image: linear-gradient(to bottom, white, transparent),
+      radial-gradient(circle at top center, white, transparent);
+    mask-composite: intersect;
+    background-size: 200% 100%;
+  }
+
+  .rainbow-banner-gradient-1 {
+    animation: moving-banner 16s linear infinite reverse;
+    background-image: repeating-linear-gradient(
+      60deg,
+      rgba(255, 77, 0, 0.4),
+      rgba(0, 87, 255, 0.5) 2%,
+      rgba(0, 87, 255, 0.5) 5%,
+      transparent 8%,
+      transparent 14%,
+      rgba(164, 255, 68, 0.4) 18%,
+      rgba(164, 255, 68, 0.4) 22%,
+      rgba(255, 0, 166, 0.77) 28%,
+      rgba(255, 0, 166, 0.77) 30%,
+      rgba(164, 255, 68, 0.4) 34%,
+      rgba(164, 255, 68, 0.4) 36%,
+      transparent,
+      rgba(255, 77, 0, 0.4) calc(50% - 12px)
+    );
+    mix-blend-mode: difference;
+  }
+
+  .rainbow-banner-gradient-2 {
+    animation: moving-banner 20s linear infinite;
+    background-image: repeating-linear-gradient(
+      45deg,
+      rgba(64, 0, 255, 0.51),
+      rgba(255, 120, 120, 0.5) 4%,
+      rgba(255, 120, 120, 0.5) 8%,
+      transparent 9%,
+      transparent 14%,
+      rgba(36, 188, 255, 0.4) 16%,
+      rgba(36, 188, 255, 0.4) 20%,
+      transparent,
+      rgba(255, 89, 0, 0.56) 36%,
+      rgba(255, 89, 0, 0.56) 40%,
+      transparent 42%,
+      rgba(64, 0, 255, 0.51) 46%,
+      rgba(64, 0, 255, 0.51) calc(50% - 16.8px)
+    );
+    mix-blend-mode: color-dodge;
+  }
+
+  .container-page {
+    @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+  }
+
+  .section-pad {
+    @apply py-16 sm:py-20 lg:py-24;
+  }
+
+  .eyebrow {
+    @apply text-xs font-semibold uppercase tracking-[0.14em] text-primary;
+  }
+
+  html:lang(th) .eyebrow {
+    letter-spacing: 0;
+  }
+
+  html:lang(th) p[class*="tracking-"] {
+    letter-spacing: 0;
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .reveal-in {
+    opacity: 1;
+    transform: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    .reveal {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
